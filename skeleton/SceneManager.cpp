@@ -82,6 +82,16 @@ void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraT
         return;
     }
 
+    else if (key == '7') {
+        changeScene("Scene7");
+        return;
+    }
+
+    else if (key == '8') {
+        changeScene("Scene8");
+        return;
+    }
+
     // Si no es una tecla de navegación global, se la pasamos a la escena activa
     if (m_currentScene != nullptr) {
         m_currentScene->keyPress(key, cameraTransform);

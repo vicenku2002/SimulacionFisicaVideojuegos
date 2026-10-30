@@ -6,7 +6,7 @@
 #include "ParticleGenerator.h"
 #include "GravityForce.h"
 
-//  Comparación de la gravedad como generador de fuerzas
+//  Actividad 1 :Comparación de la gravedad como generador de fuerzas
 // frente a la gravedad como aceleración constante, con distintas masas.
 class Scene5 : public Scene {
 public:

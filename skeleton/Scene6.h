@@ -8,7 +8,7 @@
 #include "GravityForce.h"
 #include "WindForce.h"
 
-// viento aplicado a partículas de distintas masas
+// Actividad 2: viento aplicado a partículas de distintas masas
 class Scene6 : public Scene {
 public:
     explicit Scene6(std::string name) : Scene(std::move(name)) {}

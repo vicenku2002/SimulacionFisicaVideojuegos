@@ -262,6 +262,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="callbacks.cpp" />
+    <ClCompile Include="ExplosionForce.cpp" />
     <ClCompile Include="ForceGenerator.cpp" />
     <ClCompile Include="GravityForce.cpp" />
     <ClCompile Include="main.cpp" />
@@ -275,14 +276,19 @@
     <ClCompile Include="Scene3.h" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="Vector3D.cpp" />
+    <ClCompile Include="WhirlwindForce.cpp" />
     <ClCompile Include="WindForce.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="callbacks.hpp" />
     <ClInclude Include="core.hpp" />
     <ClInclude Include="EmptyScene.h" />
+    <ClInclude Include="ExplosionForce.h" />
     <ClInclude Include="ForceGenerator.h" />
     <ClInclude Include="GravityForce.h" />
+    <ClInclude Include="Scene8.h" />
+    <ClInclude Include="WhirlwindForce.h" />
+    <ClInclude Include="Scene7.h" />
     <ClInclude Include="Scene6.h" />
     <ClInclude Include="Scene5.h" />
     <ClInclude Include="Particle.h" />
