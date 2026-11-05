@@ -7,6 +7,8 @@
 #include "Vector3D.h"
 #include "Particle.h"
 
+//Proyecto intermedio
+
 using namespace std;
 
 class Scene1 : public Scene {
