@@ -8,11 +8,8 @@ public:
 	~Projectile();
 
 	// Setters/getters para controlar parámetros físicos del proyectil
-	void setMass(float m);
-	float getMass() const;
 	void setAcceleration(const Vector3& a);
-	void setPosition(const Vector3& p);
-	void setVelocity(const Vector3& v);
+
 	
 	
 };

@@ -261,6 +261,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AnchoredSpringForce.cpp" />
     <ClCompile Include="callbacks.cpp" />
     <ClCompile Include="ExplosionForce.cpp" />
     <ClCompile Include="ForceGenerator.cpp" />
@@ -275,11 +276,13 @@
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="Scene3.h" />
     <ClCompile Include="SceneManager.cpp" />
+    <ClCompile Include="SpringForce.cpp" />
     <ClCompile Include="Vector3D.cpp" />
     <ClCompile Include="WhirlwindForce.cpp" />
     <ClCompile Include="WindForce.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AnchoredSpringForce.h" />
     <ClInclude Include="callbacks.hpp" />
     <ClInclude Include="core.hpp" />
     <ClInclude Include="EmptyScene.h" />
@@ -287,6 +290,8 @@
     <ClInclude Include="ForceGenerator.h" />
     <ClInclude Include="GravityForce.h" />
     <ClInclude Include="Scene8.h" />
+    <ClInclude Include="Scene9.h" />
+    <ClInclude Include="SpringForce.h" />
     <ClInclude Include="WhirlwindForce.h" />
     <ClInclude Include="Scene7.h" />
     <ClInclude Include="Scene6.h" />

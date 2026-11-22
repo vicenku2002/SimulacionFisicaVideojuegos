@@ -2,7 +2,11 @@
 #include <cmath>
 #include <iostream>
 
-Particle::Particle(Vector3 Pos, Vector3 Vel, Vector3 Acc, float Damp, Vector4 Color, float LifeTime, float Mass) {
+// Método de integración por defecto: Euler semi-implícito
+IntegrationMethod Particle::integrationMethod = IntegrationMethod::SemiImplicitEuler;
+
+Particle::Particle(Vector3 Pos, Vector3 Vel, Vector3 Acc, float Damp, Vector4 Color, float LifeTime, float Mass,
+	ParticleShape Shape, float Size) {
 	position = physx::PxTransform(Pos.x, Pos.y, Pos.z);
 	velocity = Vel;
 	acceleration = Acc;
@@ -11,45 +15,59 @@ Particle::Particle(Vector3 Pos, Vector3 Vel, Vector3 Acc, float Damp, Vector4 Co
 	mass = Mass;
 	age = 0.0;
 	accumulatedForces = Vector3(0.0f, 0.0f, 0.0f);
-	// Crear un RenderItem para la partícula (por ejemplo, una esfera)
-	physx::PxShape* shape = CreateShape(physx::PxSphereGeometry(1.0f)); // Radio de 1.0 unidades
-	renderItem = new RenderItem(shape, &position, Color); // Color personalizable
+	color = Color;
+	shape = Shape;
+	size = Size;
+	renderItem = nullptr;
+
+	createRenderItem();
 }
 
 Particle::~Particle() {
 	if (renderItem) renderItem->release(); // Liberar el RenderItem
 }
 
+void Particle::createRenderItem() {
+	physx::PxShape* pxShape;
+
+	if (shape == ParticleShape::Box) {
+		// PxBoxGeometry recibe la MITAD del lado en cada eje
+		const float half = size * 0.5f;
+		pxShape = CreateShape(physx::PxBoxGeometry(half, half, half));
+	}
+	else {
+		pxShape = CreateShape(physx::PxSphereGeometry(size));
+	}
+
+	renderItem = new RenderItem(pxShape, &position, color);
+}
+
 void Particle::integrate(double t) {
 
-	// Integración explícita semiimplícita por Euler con aceleración, fuerzas y damping:
-	// a_total = acceleration + (forces / mass)
-	// v(t+dt) = (v(t) + a_total*dt) * damping^{dt}
-	// p(t+dt) = p(t) + v(t+dt) * dt
-	float dt = static_cast<float>(t);
+	const float dt = static_cast<float>(t);
 
-	// Calcula la aceleración total (aceleración base + fuerzas/masa)
-	Vector3 totalAcceleration(
-		acceleration.x + accumulatedForces.x / mass,
-		acceleration.y + accumulatedForces.y / mass,
-		acceleration.z + accumulatedForces.z / mass
-	);
+	// Aceleración total: aceleración base + fuerzas / masa  (a = a0 + F/m)
+	const Vector3 totalAcceleration = acceleration + accumulatedForces / mass;
 
-	// Actualiza la velocidad con la aceleración total
-	velocity.x += totalAcceleration.x * dt;
-	velocity.y += totalAcceleration.y * dt;
-	velocity.z += totalAcceleration.z * dt;
+	// Damping exponencial (damping por segundo -> damping ^ dt)
+	const float dampFactor = std::pow(damping, dt);
 
-	// Aplica el damping exponencial (damping por segundo -> damping ^ dt)
-	float dampFactor = std::pow(damping, dt);
-	velocity.x *= dampFactor;
-	velocity.y *= dampFactor;
-	velocity.z *= dampFactor;
-
-	// Actualiza la posición con la nueva velocidad
-	position.p.x += velocity.x * dt;
-	position.p.y += velocity.y * dt;
-	position.p.z += velocity.z * dt;
+	if (integrationMethod == IntegrationMethod::ExplicitEuler) {
+		// Euler EXPLÍCITO: la posición avanza con la velocidad ANTERIOR
+		// p(t+dt) = p(t) + v(t) * dt
+		// v(t+dt) = v(t) + a * dt
+		position.p += velocity * dt;
+		velocity += totalAcceleration * dt;
+		velocity *= dampFactor;
+	}
+	else {
+		// Euler SEMI-IMPLÍCITO: primero la velocidad y luego la posición con la velocidad NUEVA
+		// v(t+dt) = v(t) + a * dt
+		// p(t+dt) = p(t) + v(t+dt) * dt
+		velocity += totalAcceleration * dt;
+		velocity *= dampFactor;
+		position.p += velocity * dt;
+	}
 
 	// Incrementa la edad de la partícula
 	age += t;
@@ -90,4 +108,36 @@ void Particle::applyForce(Vector3 force) {
 
 void Particle::clearForces() {
 	accumulatedForces = Vector3(0.0f, 0.0f, 0.0f);
+}
+
+void Particle::setMass(float m) {
+	mass = m;
+}
+
+void Particle::setPosition(const Vector3& p) {
+	position.p = p;
+}
+
+void Particle::setVelocity(const Vector3& v) {
+	velocity = v;
+}
+
+float Particle::getSize() const {
+	return size;
+}
+
+void Particle::setSize(float s) {
+	size = s;
+
+	// Se destruye el dibujo anterior y se crea uno nuevo con el tamaño actualizado
+	if (renderItem) renderItem->release();
+	createRenderItem();
+}
+
+void Particle::setIntegrationMethod(IntegrationMethod m) {
+	integrationMethod = m;
+}
+
+IntegrationMethod Particle::getIntegrationMethod() {
+	return integrationMethod;
 }

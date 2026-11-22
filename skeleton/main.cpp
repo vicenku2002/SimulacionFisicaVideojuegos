@@ -30,6 +30,7 @@
 #include "Scene6.h"
 #include "Scene7.h"
 #include "Scene8.h"
+#include "Scene9.h"
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
@@ -116,6 +117,7 @@ void initPhysics(bool interactive)
 	SceneManager::instance().registerScene<Scene6>("Scene6");
 	SceneManager::instance().registerScene<Scene7>("Scene7");
 	SceneManager::instance().registerScene<Scene8>("Scene8");
+	SceneManager::instance().registerScene<Scene9>("Scene9");
 	
 	// Cargar la escena inicial
 	SceneManager::instance().changeScene("EscenaVacia");

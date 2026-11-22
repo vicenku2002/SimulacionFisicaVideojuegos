@@ -20,6 +20,10 @@
     <ClCompile Include="ForceGenerator.cpp" />
     <ClCompile Include="GravityForce.cpp" />
     <ClCompile Include="WindForce.cpp" />
+    <ClCompile Include="ExplosionForce.cpp" />
+    <ClCompile Include="WhirlwindForce.cpp" />
+    <ClCompile Include="SpringForce.cpp" />
+    <ClCompile Include="AnchoredSpringForce.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -46,6 +50,13 @@
     <ClInclude Include="Scene5.h" />
     <ClInclude Include="WindForce.h" />
     <ClInclude Include="Scene6.h" />
+    <ClInclude Include="ExplosionForce.h" />
+    <ClInclude Include="Scene8.h" />
+    <ClInclude Include="WhirlwindForce.h" />
+    <ClInclude Include="Scene7.h" />
+    <ClInclude Include="SpringForce.h" />
+    <ClInclude Include="AnchoredSpringForce.h" />
+    <ClInclude Include="Scene9.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">
