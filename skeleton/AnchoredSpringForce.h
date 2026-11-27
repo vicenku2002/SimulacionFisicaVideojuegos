@@ -16,6 +16,8 @@ public:
 protected:
     // El otro extremo es el punto de anclaje
     Vector3 getOtherEnd() const override;
+    // El anclaje está quieto
+    Vector3 getOtherVelocity() const override;
 
 private:
     physx::PxTransform anchorTransform;   // Posición del anclaje (la usa el RenderItem)

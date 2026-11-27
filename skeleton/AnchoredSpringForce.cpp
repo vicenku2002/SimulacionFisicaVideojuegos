@@ -20,3 +20,8 @@ Vector3 AnchoredSpringForce::getOtherEnd() const
 {
     return anchorTransform.p;
 }
+
+Vector3 AnchoredSpringForce::getOtherVelocity() const
+{
+    return Vector3(0.0f, 0.0f, 0.0f);
+}

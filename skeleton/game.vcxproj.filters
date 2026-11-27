@@ -24,6 +24,8 @@
     <ClCompile Include="WhirlwindForce.cpp" />
     <ClCompile Include="SpringForce.cpp" />
     <ClCompile Include="AnchoredSpringForce.cpp" />
+    <ClCompile Include="ElasticBandForce.cpp" />
+    <ClCompile Include="BuoyancyForce.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -57,6 +59,11 @@
     <ClInclude Include="SpringForce.h" />
     <ClInclude Include="AnchoredSpringForce.h" />
     <ClInclude Include="Scene9.h" />
+    <ClInclude Include="ElasticBandForce.h" />
+    <ClInclude Include="Scene10.h" />
+    <ClInclude Include="Scene11.h" />
+    <ClInclude Include="BuoyancyForce.h" />
+    <ClInclude Include="Scene12.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

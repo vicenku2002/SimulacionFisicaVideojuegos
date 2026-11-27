@@ -52,48 +52,23 @@ void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraT
         return; // Consumimos el evento para que no interfiera con la escena
     }
 
-    else  if (key == '1') {
-        changeScene("Scene1");
-        return; 
+    else if (key == '1') {
+        changeScene("Scene9");
+        return;
     }
 
-	else if (key == '2') {
-		changeScene("Scene2");
-		return; 
-	}
+    else if (key == '2') {
+        changeScene("Scene10");
+        return;
+    }
 
     else if (key == '3') {
-        changeScene("Scene3");
-        return; 
+        changeScene("Scene11");
+        return;
     }
 
     else if (key == '4') {
-        changeScene("Scene4");
-        return; 
-    }
-
-    else if (key == '5') {
-        changeScene("Scene5");
-        return;
-    }
-
-    else if (key == '6') {
-        changeScene("Scene6");
-        return;
-    }
-
-    else if (key == '7') {
-        changeScene("Scene7");
-        return;
-    }
-
-    else if (key == '8') {
-        changeScene("Scene8");
-        return;
-    }
-
-    else if (key == '9') {
-        changeScene("Scene9");
+        changeScene("Scene12");
         return;
     }
 

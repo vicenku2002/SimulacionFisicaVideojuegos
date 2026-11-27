@@ -262,7 +262,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AnchoredSpringForce.cpp" />
+    <ClCompile Include="BuoyancyForce.cpp" />
     <ClCompile Include="callbacks.cpp" />
+    <ClCompile Include="ElasticBandForce.cpp" />
     <ClCompile Include="ExplosionForce.cpp" />
     <ClCompile Include="ForceGenerator.cpp" />
     <ClCompile Include="GravityForce.cpp" />
@@ -283,12 +285,17 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AnchoredSpringForce.h" />
+    <ClInclude Include="BuoyancyForce.h" />
     <ClInclude Include="callbacks.hpp" />
     <ClInclude Include="core.hpp" />
+    <ClInclude Include="ElasticBandForce.h" />
     <ClInclude Include="EmptyScene.h" />
     <ClInclude Include="ExplosionForce.h" />
     <ClInclude Include="ForceGenerator.h" />
     <ClInclude Include="GravityForce.h" />
+    <ClInclude Include="Scene12.h" />
+    <ClInclude Include="Scene11.h" />
+    <ClInclude Include="Scene10.h" />
     <ClInclude Include="Scene8.h" />
     <ClInclude Include="Scene9.h" />
     <ClInclude Include="SpringForce.h" />
